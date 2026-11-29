@@ -1,0 +1,17 @@
+# Executable files
+*.exe
+*.o
+*.obj
+
+# Visual Studio temporary files
+.vs/
+.vscode/ipch/
+
+# Build folders
+build/
+bin/
+obj/
+
+# Debug files
+*.pdb
+*.ilk
