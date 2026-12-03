@@ -24,28 +24,28 @@
 - [x] Định nghĩa struct
 
 ## Tuần 3
-- [ ] AVL
-- [ ] BST
-- [ ] Test quản lý sách
+- [x] AVL
+- [x] BST
+- [x] Test quản lý sách
 
 ## Tuần 4
-- [ ] Hash Table
-- [ ] Test quản lý độc giả
+- [x] Hash Table
+- [x] Test quản lý độc giả
 
 ## Tuần 5
-- [ ] LinkedList
-- [ ] Dynamic Array
-- [ ] File I/O
+- [x] LinkedList
+- [x] Dynamic Array
+- [x] File I/O
 
 ## Tuần 6
-- [ ] Mượn sách
-- [ ] Trả sách
-- [ ] Tính phạt
+- [x] Mượn sách
+- [x] Trả sách
+- [x] Tính phạt
 
 ## Tuần 7
-- [ ] Graph
-- [ ] BFS/DFS
-- [ ] Thống kê top 10
+- [x] Graph
+- [x] BFS/DFS
+- [x] Thống kê top 10
 
 ## Tuần 8
 - [ ] CTDL mới
