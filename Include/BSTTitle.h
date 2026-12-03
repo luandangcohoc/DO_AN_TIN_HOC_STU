@@ -1,7 +1,4 @@
-﻿#pragma once
-// BSTTitle.h - Cây nhị phân tìm kiếm (BST, KHÔNG cân bằng) dùng để in danh mục sách theo TÊN.
-// Khóa so sánh: (tên sách viết thường, ISBN) -> duyệt in-order cho danh sách sắp theo tên.
-#include <cstddef>
+﻿#include <cstddef>
 #include <functional>
 #include <string>
 
