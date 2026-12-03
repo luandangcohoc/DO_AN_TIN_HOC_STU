@@ -1,1 +1,33 @@
+#include <cstddef>
+#include <functional>
+#include <string>
+#include "Models.h"
 
+class AVLTree {
+public:
+    struct Node {
+        Book data;
+        int height = 1;
+        Node* left = nullptr;
+        Node* right = nullptr;
+        explicit Node(const Book& b) : data(b) {}
+    };
+
+    AVLTree() = default;
+    ~AVLTree() { clear(); }
+    AVLTree(const AVLTree&) = delete;
+    AVLTree& operator=(const AVLTree&) = delete;
+
+    bool insert(const Book& b);                          // false nếu ISBN đã tồn tại
+    bool remove(const std::string& isbn);                // false nếu không có
+    Book* find(const std::string& isbn);
+    const Book* find(const std::string& isbn) const;
+    void inorder(const std::function<void(const Book&)>& visit) const;  // duyệt tăng dần theo ISBN
+    void clear();
+    size_t size() const { return size_; }
+    int height() const { return root_ ? root_->height : 0; }
+
+private:
+    Node* root_ = nullptr;
+    size_t size_ = 0;
+};
