@@ -1,0 +1,53 @@
+978-604-1000|Lap trinh C++ can ban|Nguyen Van An|Lap trinh|2000|3
+978-604-1001|Cau truc du lieu va giai thuat|Do Huu Nghia|Lap trinh|2003|4
+978-604-1002|Lap trinh huong doi tuong|Vo Thanh Hai|Lap trinh|2006|5
+978-604-1003|Co so du lieu|Tran Thi Binh|Lap trinh|2009|6
+978-604-1004|Mang may tinh|Ngo Bao Chau|Lap trinh|2012|3
+978-604-1005|Vat ly dai cuong|Dang Quoc Khanh|Khoa hoc|2015|4
+978-604-1006|Hoa hoc huu co|Le Hoang Cuong|Khoa hoc|2018|5
+978-604-1007|Sinh hoc phan tu|Ly Thi Mai|Khoa hoc|2021|6
+978-604-1008|Thien van hoc|Bui Thu Lan|Khoa hoc|2024|3
+978-604-1009|Toan roi rac|Pham Minh Duc|Khoa hoc|2002|4
+978-604-1010|Truyen Kieu|Nguyen Van An|Van hoc|2005|5
+978-604-1011|So do|Do Huu Nghia|Van hoc|2008|6
+978-604-1012|Chi Pheo|Vo Thanh Hai|Van hoc|2011|3
+978-604-1013|Tat den|Tran Thi Binh|Van hoc|2014|4
+978-604-1014|Lao Hac|Ngo Bao Chau|Van hoc|2017|5
+978-604-1015|Dai Viet su ky toan thu|Dang Quoc Khanh|Lich su|2020|6
+978-604-1016|Viet Nam su luoc|Le Hoang Cuong|Lich su|2023|3
+978-604-1017|Lich su the gioi|Ly Thi Mai|Lich su|2001|4
+978-604-1018|Chien tranh Viet Nam|Bui Thu Lan|Lich su|2004|5
+978-604-1019|Lich su van minh|Pham Minh Duc|Lich su|2007|6
+978-604-1020|Kinh te vi mo|Nguyen Van An|Kinh te|2010|3
+978-604-1021|Nguyen ly marketing|Do Huu Nghia|Kinh te|2013|4
+978-604-1022|Quan tri hoc|Vo Thanh Hai|Kinh te|2016|5
+978-604-1023|Tai chinh ca nhan|Tran Thi Binh|Kinh te|2019|6
+978-604-1024|Khoi nghiep tinh gon|Ngo Bao Chau|Kinh te|2022|3
+978-604-1025|Tam ly hoc dai cuong|Dang Quoc Khanh|Tam ly|2000|4
+978-604-1026|Dac nhan tam|Le Hoang Cuong|Tam ly|2003|5
+978-604-1027|Hieu ve trai tim|Ly Thi Mai|Tam ly|2006|6
+978-604-1028|Tu duy nhanh va cham|Bui Thu Lan|Tam ly|2009|3
+978-604-1029|Tam ly xa hoi|Pham Minh Duc|Tam ly|2012|4
+978-604-1030|Tieng Anh co ban|Nguyen Van An|Ngoai ngu|2015|5
+978-604-1031|Ngu phap tieng Anh|Do Huu Nghia|Ngoai ngu|2018|6
+978-604-1032|Tu vung IELTS|Vo Thanh Hai|Ngoai ngu|2021|3
+978-604-1033|Tieng Nhat so cap|Tran Thi Binh|Ngoai ngu|2024|4
+978-604-1034|Tieng Han giao tiep|Ngo Bao Chau|Ngoai ngu|2002|5
+978-604-1035|De Men phieu luu ky|Dang Quoc Khanh|Thieu nhi|2005|6
+978-604-1036|Doraemon tap 1|Le Hoang Cuong|Thieu nhi|2008|3
+978-604-1037|Hoang tu be|Ly Thi Mai|Thieu nhi|2011|4
+978-604-1038|Truyen co tich|Bui Thu Lan|Thieu nhi|2014|5
+978-604-1039|Tuoi tho du doi|Pham Minh Duc|Thieu nhi|2017|6
+978-604-1040|7 thoi quen hieu qua|Nguyen Van An|Ky nang|2020|3
+978-604-1041|Quan ly thoi gian|Do Huu Nghia|Ky nang|2023|4
+978-604-1042|Ky nang thuyet trinh|Vo Thanh Hai|Ky nang|2001|5
+978-604-1043|Ky nang giao tiep|Tran Thi Binh|Ky nang|2004|6
+978-604-1044|Tu duy phan bien|Ngo Bao Chau|Ky nang|2007|3
+978-604-1045|Lich su my thuat|Dang Quoc Khanh|Nghe thuat|2010|4
+978-604-1046|Am nhac can ban|Le Hoang Cuong|Nghe thuat|2013|5
+978-604-1047|Nhiep anh co ban|Ly Thi Mai|Nghe thuat|2016|6
+978-604-1048|Thiet ke do hoa|Bui Thu Lan|Nghe thuat|2019|3
+978-604-1049|Dien anh va doi song|Pham Minh Duc|Nghe thuat|2022|4
+079200000010   Nguyen Minh Anh           docgia1@example.com           0901000100    Sinh vien
+079200000011   Tran Quoc Bao             docgia2@example.com           0901000101    Giang vien
+PM0023 079200000011   978-604-1011
