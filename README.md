@@ -48,17 +48,17 @@
 - [x] Thống kê top 10
 
 ## Tuần 8
-- [ ] CTDL mới
-- [ ] Tích hợp
-- [ ] Demo
+- [x] CTDL mới
+- [x] Tích hợp
+- [x] Demo
 
 ## Tuần 9
-- [ ] Unit test
-- [ ] Bảng so sánh
-- [ ] User manual
+- [x] Unit test
+- [x] Bảng so sánh
+- [x] User manual
 
 ## Tuần 10
 - [ ] Báo cáo
 - [ ] Video
-- [ ] Slide
+- [x] Slide
 - [ ] Nộp + ký
