@@ -103,7 +103,7 @@ std::string readLine(const std::string& prompt, bool allowEmpty) {
     for (;;) {
         std::cout << prompt;
         std::string s;
-        if (!std::getline(std::cin, s)) {  // gặp EOF (Ctrl+Z / Ctrl+D) -> thoát an toàn
+        if (!std::getline(std::cin, s)) {
             std::cout << "\n";
             std::exit(0);
         }
@@ -145,4 +145,4 @@ bool confirm(const std::string& prompt) {
     }
 }
 
-}  // namespace Utils
+} 
