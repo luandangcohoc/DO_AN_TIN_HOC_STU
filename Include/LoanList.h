@@ -1,5 +1,4 @@
 ﻿#pragma once
-// LoanList.h - Danh sách liên kết đơn lưu các phiếu mượn (thêm cuối O(1), tìm O(n)).
 #include <cstddef>
 #include <functional>
 #include <string>
@@ -26,6 +25,6 @@ private:
         explicit Node(const Loan& l) : data(l) {}
     };
     Node* head_ = nullptr;
-    Node* tail_ = nullptr;     // giữ con trỏ đuôi để thêm cuối O(1)
+    Node* tail_ = nullptr;   
     size_t size_ = 0;
 };
