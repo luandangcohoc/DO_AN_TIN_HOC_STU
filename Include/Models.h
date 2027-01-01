@@ -57,5 +57,5 @@ struct Transaction {
     std::string cmnd;
     std::string isbn;
     Date date;
-    long amount = 0;       // tiền phạt nếu là RETURN
+    long amount = 0;      
 };
