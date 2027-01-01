@@ -2,7 +2,7 @@
 #include <algorithm>
 
 HashTable::HashTable(size_t capacity) : cap_(capacity < 7 ? 7 : capacity) {
-    buckets_ = new Node*[cap_]();                        // () -> khởi tạo toàn bộ về nullptr
+    buckets_ = new Node*[cap_]();                    
 }
 
 HashTable::~HashTable() {
@@ -11,7 +11,7 @@ HashTable::~HashTable() {
 }
 
 size_t HashTable::hashOf(const std::string& key) const {
-    size_t h = 5381;                                     // djb2: h = h*33 + c
+    size_t h = 5381;                                  
     for (unsigned char c : key) h = ((h << 5) + h) + c;
     return h % cap_;
 }
@@ -20,10 +20,10 @@ void HashTable::rehash(size_t newCap) {
     Node** nb = new Node*[newCap]();
     size_t oldCap = cap_;
     Node** old = buckets_;
-    cap_ = newCap;                                       // hashOf dùng cap_ mới
+    cap_ = newCap;                                    
     for (size_t i = 0; i < oldCap; ++i) {
         Node* n = old[i];
-        while (n) {                                      // chuyển nguyên nút sang bucket mới
+        while (n) {                                  
             Node* next = n->next;
             size_t idx = hashOf(n->data.cmnd);
             n->next = nb[idx];
@@ -39,7 +39,7 @@ bool HashTable::insert(const Reader& r) {
     if (find(r.cmnd)) return false;
     if (static_cast<double>(count_ + 1) / cap_ > 0.75) rehash(cap_ * 2 + 1);
     size_t idx = hashOf(r.cmnd);
-    buckets_[idx] = new Node(r, buckets_[idx]);          // chèn đầu chuỗi: O(1)
+    buckets_[idx] = new Node(r, buckets_[idx]);          
     ++count_;
     return true;
 }
