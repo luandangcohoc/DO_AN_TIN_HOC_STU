@@ -10,8 +10,6 @@ void Graph::clear() {
     edges_ = 0;
 }
 
-// Nối sách mới với sách cùng thể loại được thêm trước đó -> mỗi thể loại là 1 "chuỗi" liên thông.
-// (Dùng chuỗi thay vì đồ thị đầy đủ để số cạnh chỉ O(n) thay vì O(n^2).)
 void Graph::addBook(const std::string& isbn, const std::string& genre) {
     if (index_.count(isbn)) return;
     int v = static_cast<int>(ids_.size());
