@@ -22,7 +22,7 @@ Node* removeRec(Node* n, const std::string& k, const std::string& isbn, bool& re
             delete n;
             return child;
         }
-        Node* m = n->right;                       // nút kế tiếp (nhỏ nhất bên phải)
+        Node* m = n->right;                      
         while (m->left) m = m->left;
         n->key = m->key;
         n->isbn = m->isbn;
@@ -47,11 +47,11 @@ void destroy(Node* n) {
 }
 
 int heightRec(const Node* n) { return n ? 1 + std::max(heightRec(n->left), heightRec(n->right)) : 0; }
-}  // namespace
+}  
 
 bool BSTTitle::insert(const std::string& title, const std::string& isbn) {
     std::string k = Utils::toLower(title);
-    Node** cur = &root_;                           // con trỏ tới con trỏ: chèn lặp, không đệ quy
+    Node** cur = &root_;                          
     while (*cur) {
         int c = cmp(k, isbn, **cur);
         if (c == 0) return false;
