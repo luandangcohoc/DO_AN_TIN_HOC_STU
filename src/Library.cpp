@@ -7,7 +7,7 @@
 
 Library::Library(const std::string& dataDir) : files_(dataDir) {}
 
-// ======================= LƯU TRỮ =======================
+
 std::string Library::load() {
     std::string warnings;
     try {
@@ -24,7 +24,7 @@ std::string Library::load() {
     try {
         for (const Loan& l : files_.loadLoans()) {
             loans_.push_back(l);
-            if (l.id.size() > 2 && Utils::isDigits(l.id.substr(2)))      // khôi phục bộ đếm mã phiếu
+            if (l.id.size() > 2 && Utils::isDigits(l.id.substr(2)))     
                 nextLoanNo_ = std::max(nextLoanNo_, std::stoi(l.id.substr(2)) + 1);
         }
     } catch (const std::exception& e) { warnings += std::string("[Phieu muon] ") + e.what() + "\n"; }
@@ -68,7 +68,7 @@ void Library::rebuildGraph() {
     books_.inorder([&](const Book& b) { graph_.addBook(b.isbn, b.genre); });
 }
 
-// ======================= SÁCH =======================
+
 std::string Library::validateBook(const Book& b) {
     if (b.isbn.empty() || b.isbn.find(' ') != std::string::npos) return "ISBN khong duoc rong/chua khoang trang.";
     if (b.title.empty()) return "Ten sach khong duoc de trong.";
@@ -120,7 +120,7 @@ Result Library::updateBook(const Book& in) {
     int borrowed = cur->quantity - cur->available;
     if (in.quantity < borrowed)
         return {false, "So luong moi nho hon so sach dang cho muon (" + std::to_string(borrowed) + ")."};
-    if (cur->title != in.title) {                         // đổi tên -> cập nhật BST và Trie
+    if (cur->title != in.title) {                         
         titleIndex_.remove(cur->title, cur->isbn);
         trie_.remove(cur->title, cur->isbn);
         titleIndex_.insert(in.title, in.isbn);
@@ -209,7 +209,6 @@ Result Library::exportBooksCsv(const std::string& path) const {
     }
 }
 
-// ======================= ĐỘC GIẢ =======================
 std::string Library::validateReader(const Reader& r) {
     if (!Utils::isValidCmnd(r.cmnd)) return "CMND/CCCD phai gom 9 hoac 12 chu so.";
     if (r.name.empty()) return "Ho ten khong duoc de trong.";
@@ -272,7 +271,6 @@ void Library::printReaderStatsByCard(std::ostream& os) const {
     os << "  Tong        : " << readers_.size() << "\n";
 }
 
-// ======================= MƯỢN - TRẢ =======================
 Result Library::borrow(const std::string& cmnd, const std::string& isbn, const Date& borrowDate, int days,
                        std::string* outLoanId) {
     const Reader* r = readers_.find(cmnd);
@@ -286,7 +284,7 @@ Result Library::borrow(const std::string& cmnd, const std::string& isbn, const D
     loans_.forEach([&](const Loan& l) {
         if (l.cmnd != cmnd || l.returned) return;
         ++active;
-        if (l.dueDate.toDays() < borrowDate.toDays()) overdue = true;   // có phiếu quá hạn chưa trả
+        if (l.dueDate.toDays() < borrowDate.toDays()) overdue = true;  
         if (l.isbn == isbn) sameBook = true;
     });
     if (overdue) return {false, "Doc gia dang co sach QUA HAN chua tra, khong duoc muon them."};
@@ -353,7 +351,7 @@ void Library::printLoans(bool onlyActive, std::ostream& os) const {
         std::string status = l.returned ? "Da tra" : (l.dueDate.toDays() < today.toDays() ? "QUA HAN" : "Dang muon");
         long fine = l.fine;
         if (!l.returned && l.dueDate.toDays() < today.toDays())
-            fine = daysBetween(l.dueDate, today) * FINE_PER_DAY;   // tạm tính đến hôm nay
+            fine = daysBetween(l.dueDate, today) * FINE_PER_DAY;  
         os << std::left << std::setw(9) << l.id << std::setw(15) << l.cmnd << std::setw(16) << l.isbn
            << std::setw(12) << l.borrowDate.toString() << std::setw(12) << l.dueDate.toString() << std::setw(12)
            << l.returnDate.toString() << std::setw(12) << status << Utils::money(fine) << "\n";
@@ -375,7 +373,6 @@ void Library::printHistory(size_t lastN, std::ostream& os) const {
     os << "Hien thi " << (total - from) << "/" << total << " giao dich\n";
 }
 
-// ======================= GỢI Ý =======================
 void Library::suggestSameGenre(const std::string& isbn, size_t maxResults, bool useBfs, std::ostream& os) const {
     const Book* src = books_.find(isbn);
     if (!src) { os << "Khong tim thay sach " << isbn << "\n"; return; }
@@ -387,7 +384,7 @@ void Library::suggestSameGenre(const std::string& isbn, size_t maxResults, bool 
     if (ids.empty()) os << "(khong co sach nao khac cung the loai)\n";
 }
 
-// "Ai mượn sách này cũng mượn ...": đếm các sách khác được cùng những độc giả đó mượn.
+
 void Library::suggestRelated(const std::string& isbn, size_t maxResults, std::ostream& os) const {
     const Book* src = books_.find(isbn);
     if (!src) { os << "Khong tim thay sach " << isbn << "\n"; return; }
@@ -411,7 +408,7 @@ void Library::suggestRelated(const std::string& isbn, size_t maxResults, std::os
     if (shown == 0) os << "  (chua du du lieu lich su de goi y)\n";
 }
 
-// ======================= DỮ LIỆU MẪU =======================
+
 Result Library::seedSampleData() {
     if (books_.size() > 0 || readers_.size() > 0) return {false, "Chi nap du lieu mau khi thu vien dang trong."};
     static const char* genres[10] = {"Lap trinh", "Khoa hoc", "Van hoc", "Lich su", "Kinh te",
@@ -452,7 +449,7 @@ Result Library::seedSampleData() {
         r.cardType = i % 3 + 1;
         readers_.insert(r);
     }
-    // 30 phiếu mượn trong 90 ngày gần nhất; phiếu k >= 22 (chẵn) để chưa trả -> có sách quá hạn để demo phạt.
+
     Date today = Date::today();
     for (int k = 0; k < 30; ++k) {
         int daysAgo = 90 - 3 * k;
