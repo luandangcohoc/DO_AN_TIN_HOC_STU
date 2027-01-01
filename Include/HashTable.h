@@ -1,6 +1,5 @@
 ﻿#pragma once
-// HashTable.h - Bảng băm quản lý độc giả theo CMND, xử lý va chạm bằng separate chaining.
-// Trung bình: thêm/tìm/xóa O(1). Tự rehash khi hệ số tải > 0.75.
+
 #include <cstddef>
 #include <functional>
 #include <string>
@@ -13,7 +12,7 @@ public:
     HashTable(const HashTable&) = delete;
     HashTable& operator=(const HashTable&) = delete;
 
-    bool insert(const Reader& r);                        // false nếu CMND đã tồn tại
+    bool insert(const Reader& r);                        
     bool remove(const std::string& cmnd);
     Reader* find(const std::string& cmnd);
     const Reader* find(const std::string& cmnd) const;
@@ -22,7 +21,7 @@ public:
 
     size_t size() const { return count_; }
     size_t bucketCount() const { return cap_; }
-    size_t maxChainLength() const;                       // chuỗi va chạm dài nhất (đánh giá hàm băm)
+    size_t maxChainLength() const;
 
 private:
     struct Node {
