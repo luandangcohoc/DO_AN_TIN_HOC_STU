@@ -19,7 +19,7 @@ bool LoanList::remove(const std::string& id) {
     for (Node* n = head_; n; prev = n, n = n->next) {
         if (n->data.id == id) {
             (prev ? prev->next : head_) = n->next;
-            if (n == tail_) tail_ = prev;                // xóa nút cuối thì cập nhật đuôi
+            if (n == tail_) tail_ = prev;             
             delete n;
             --size_;
             return true;
