@@ -8,8 +8,6 @@ int h(const Node* n) { return n ? n->height : 0; }
 void update(Node* n) { n->height = 1 + std::max(h(n->left), h(n->right)); }
 int balanceFactor(const Node* n) { return h(n->left) - h(n->right); }
 
-// Xoay phải quanh y: con trái x của y trở thành gốc mới, cây con phải của x chuyển sang làm
-// con trái của y. Xoay trái đối xứng. Cả hai đều giữ nguyên thứ tự duyệt in-order.
 Node* rotateRight(Node* y) {
     Node* x = y->left;
     y->left = x->right;
@@ -28,17 +26,17 @@ Node* rotateLeft(Node* x) {
     return y;
 }
 
-// Cân bằng lại nút n sau khi chèn/xóa: 4 trường hợp LL, LR, RR, RL.
+
 Node* rebalance(Node* n) {
     update(n);
     int bf = balanceFactor(n);
-    if (bf > 1) {                                            // lệch trái
-        if (balanceFactor(n->left) < 0) n->left = rotateLeft(n->left);   // LR
-        return rotateRight(n);                                           // LL
+    if (bf > 1) {                                       
+        if (balanceFactor(n->left) < 0) n->left = rotateLeft(n->left);  
+        return rotateRight(n);                                          
     }
-    if (bf < -1) {                                           // lệch phải
-        if (balanceFactor(n->right) > 0) n->right = rotateRight(n->right);  // RL
-        return rotateLeft(n);                                               // RR
+    if (bf < -1) {                                           
+        if (balanceFactor(n->right) > 0) n->right = rotateRight(n->right);
+        return rotateLeft(n);                                            
     }
     return n;
 }
@@ -51,7 +49,7 @@ Node* insertRec(Node* n, const Book& b, bool& inserted) {
     int c = b.isbn.compare(n->data.isbn);
     if (c < 0) n->left = insertRec(n->left, b, inserted);
     else if (c > 0) n->right = insertRec(n->right, b, inserted);
-    else { inserted = false; return n; }                     // trùng ISBN
+    else { inserted = false; return n; }                    
     return rebalance(n);
 }
 
@@ -62,12 +60,12 @@ Node* removeRec(Node* n, const std::string& isbn, bool& removed) {
     else if (c > 0) n->right = removeRec(n->right, isbn, removed);
     else {
         removed = true;
-        if (!n->left || !n->right) {                         // 0 hoặc 1 con
+        if (!n->left || !n->right) {                    
             Node* child = n->left ? n->left : n->right;
             delete n;
             return child;
         }
-        Node* m = n->right;                                  // 2 con: lấy nút nhỏ nhất bên phải
+        Node* m = n->right;                                
         while (m->left) m = m->left;
         n->data = m->data;
         bool dummy = false;
@@ -98,7 +96,7 @@ const Node* findNode(const Node* n, const std::string& isbn) {
     }
     return nullptr;
 }
-}  // namespace
+} 
 
 bool AVLTree::insert(const Book& b) {
     bool inserted = false;
