@@ -5,7 +5,7 @@
 class BSTTitle {
 public:
     struct Node {
-        std::string key;   // tên sách (đã chuyển chữ thường)
+        std::string key;   
         std::string isbn;
         Node* left = nullptr;
         Node* right = nullptr;
