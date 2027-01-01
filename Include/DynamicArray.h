@@ -1,6 +1,5 @@
 ﻿#pragma once
-// DynamicArray.h - Mảng động tự cài đặt (như std::vector): truy cập O(1), thêm cuối O(1) khấu hao.
-// Dùng lưu lịch sử giao dịch. Là template nên toàn bộ cài đặt nằm trong file .h.
+
 #include <cstddef>
 #include <stdexcept>
 #include <utility>
@@ -14,7 +13,7 @@ public:
     DynamicArray& operator=(const DynamicArray&) = delete;
 
     void push_back(const T& value) {
-        if (size_ == capacity_) grow();                  // đầy -> nhân đôi dung lượng
+        if (size_ == capacity_) grow();               
         data_[size_++] = value;
     }
     T& operator[](size_t i) { return data_[i]; }
