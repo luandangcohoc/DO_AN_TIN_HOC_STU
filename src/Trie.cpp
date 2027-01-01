@@ -42,11 +42,10 @@ bool Trie::remove(const std::string& title, const std::string& isbn) {
     }
     auto it = std::find(cur->isbns.begin(), cur->isbns.end(), isbn);
     if (it == cur->isbns.end()) return false;
-    cur->isbns.erase(it);                                // (không cắt tỉa nhánh rỗng cho đơn giản)
+    cur->isbns.erase(it);                              
     return true;
 }
 
-// Duyệt DFS các nút con theo thứ tự byte tăng dần -> kết quả tự nhiên theo thứ tự từ điển.
 void Trie::collect(const Node* n, std::vector<std::string>& out, size_t maxResults) const {
     if (out.size() >= maxResults) return;
     for (const auto& isbn : n->isbns) {
@@ -60,7 +59,7 @@ void Trie::collect(const Node* n, std::vector<std::string>& out, size_t maxResul
 std::vector<std::string> Trie::autocomplete(const std::string& prefix, size_t maxResults) const {
     std::vector<std::string> out;
     const Node* cur = root_;
-    for (unsigned char ch : Utils::toLower(prefix)) {    // đi theo tiền tố
+    for (unsigned char ch : Utils::toLower(prefix)) { 
         cur = cur->child[ch];
         if (!cur) return out;
     }
