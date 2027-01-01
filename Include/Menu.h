@@ -1,5 +1,4 @@
 ﻿#pragma once
-// Menu.h - Giao diện console: menu chính + menu con, nhập liệu và hiển thị.
 #include "Library.h"
 
 class Menu {
@@ -17,8 +16,8 @@ private:
     void suggestMenu();
     void dataMenu();
 
-    // Hàm hỗ trợ nhập
+
     Book inputBook(const std::string& isbn);
     Reader inputReader(const std::string& cmnd);
-    void show(const Result& r);                           // in kết quả xanh/đỏ
+    void show(const Result& r);                         
 };
