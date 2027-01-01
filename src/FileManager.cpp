@@ -9,10 +9,9 @@
 namespace fs = std::filesystem;
 
 namespace {
-const uint32_t MAGIC = 0x4C494231;  // "LIB1" - nhận diện file của chương trình
+const uint32_t MAGIC = 0x4C494231;  
 enum Tag : uint32_t { TAG_BOOKS = 1, TAG_READERS = 2, TAG_LOANS = 3, TAG_HISTORY = 4 };
 
-// ---- Hàm ghi/đọc nguyên thủy ----
 void wU32(std::ostream& o, uint32_t v) { o.write(reinterpret_cast<const char*>(&v), sizeof v); }
 void wI64(std::ostream& o, int64_t v) { o.write(reinterpret_cast<const char*>(&v), sizeof v); }
 void wStr(std::ostream& o, const std::string& s) {
@@ -35,7 +34,7 @@ bool rInt(std::istream& i, int& v) {
 }
 bool rStr(std::istream& i, std::string& s) {
     uint32_t n;
-    if (!rU32(i, n) || n > 1000000) return false;        // chặn độ dài vô lý do file hỏng
+    if (!rU32(i, n) || n > 1000000) return false;       
     s.resize(n);
     return n == 0 || static_cast<bool>(i.read(&s[0], n));
 }
@@ -47,7 +46,7 @@ void writeHeader(std::ostream& o, Tag tag, size_t count) {
     wU32(o, static_cast<uint32_t>(count));
 }
 
-// Mở file để đọc; trả về false nếu file chưa tồn tại. Ném lỗi nếu header sai.
+
 bool openForRead(const std::string& path, Tag tag, std::ifstream& in, uint32_t& count) {
     if (!fs::exists(path)) return false;
     in.open(path, std::ios::binary);
@@ -87,16 +86,16 @@ std::string csvField(const std::string& s) {
     for (char c : s) out += (c == '"') ? "\"\"" : std::string(1, c);
     return out + "\"";
 }
-}  // namespace
+}  
 
 FileManager::FileManager(const std::string& dataDir) : dir_(dataDir) {
     std::error_code ec;
-    fs::create_directories(dir_, ec);                    // tạo thư mục data nếu chưa có
+    fs::create_directories(dir_, ec);          
 }
 
 std::string FileManager::path(const std::string& file) const { return (fs::path(dir_) / file).string(); }
 
-// ================= BOOKS =================
+
 void FileManager::saveBooks(const std::vector<Book>& v) const {
     std::ofstream out = openForWrite(path("books.dat"));
     writeHeader(out, TAG_BOOKS, v.size());
@@ -123,7 +122,7 @@ std::vector<Book> FileManager::loadBooks() const {
     return v;
 }
 
-// ================= READERS =================
+
 void FileManager::saveReaders(const std::vector<Reader>& v) const {
     std::ofstream out = openForWrite(path("readers.dat"));
     writeHeader(out, TAG_READERS, v.size());
@@ -148,7 +147,7 @@ std::vector<Reader> FileManager::loadReaders() const {
     return v;
 }
 
-// ================= LOANS =================
+
 void FileManager::saveLoans(const std::vector<Loan>& v) const {
     std::ofstream out = openForWrite(path("loans.dat"));
     writeHeader(out, TAG_LOANS, v.size());
@@ -179,7 +178,7 @@ std::vector<Loan> FileManager::loadLoans() const {
     return v;
 }
 
-// ================= HISTORY =================
+
 void FileManager::saveHistory(const std::vector<Transaction>& v) const {
     std::ofstream out = openForWrite(path("history.dat"));
     writeHeader(out, TAG_HISTORY, v.size());
@@ -208,7 +207,7 @@ std::vector<Transaction> FileManager::loadHistory() const {
     return v;
 }
 
-// ================= TEXT =================
+
 void FileManager::appendLog(const std::string& message) const {
     std::ofstream out(path("log.txt"), std::ios::app);
     if (out) out << "[" << Date::nowString() << "] " << message << "\n";
@@ -254,7 +253,7 @@ void FileManager::exportBooksCsv(const std::string& p, const std::vector<Book>& 
             << csvField(b.genre) << ',' << b.year << ',' << b.quantity << ',' << b.available << '\n';
 }
 
-// ================= BACKUP =================
+
 std::string FileManager::backup() const {
     Date t = Date::today();
     char name[16];
