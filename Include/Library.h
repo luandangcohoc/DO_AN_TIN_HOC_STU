@@ -1,9 +1,4 @@
 ﻿#pragma once
-// Library.h - Lớp trung tâm (facade): gom tất cả CTDL và cài đặt nghiệp vụ quản lý thư viện.
-//   AVLTree      : sách theo ISBN            BSTTitle   : danh mục sách theo tên
-//   HashTable    : độc giả theo CMND         LoanList   : phiếu mượn (danh sách liên kết đơn)
-//   DynamicArray : lịch sử giao dịch         Graph      : gợi ý sách cùng thể loại (BFS/DFS)
-//   Trie         : autocomplete tên sách (CTDL tự tìm hiểu)
 #include <functional>
 #include <iosfwd>
 #include <string>
@@ -25,12 +20,12 @@ struct Result {
 
 class Library {
 public:
-    static constexpr long FINE_PER_DAY = 2000;           // tiền phạt mỗi ngày trễ (VND)
+    static constexpr long FINE_PER_DAY = 2000;           
 
     explicit Library(const std::string& dataDir = "data");
 
     // ---- Lưu trữ ----
-    std::string load();                                  // trả về cảnh báo (rỗng nếu OK)
+    std::string load();                                
     void save();
     std::string backup();
     void setAutoSave(bool v) { autoSave_ = v; }
@@ -38,13 +33,13 @@ public:
     // ---- Sách ----
     Result addBook(const Book& b);
     Result removeBook(const std::string& isbn);
-    Result updateBook(const Book& b);                    // sửa theo ISBN (không đổi ISBN)
+    Result updateBook(const Book& b);                  
     const Book* findBook(const std::string& isbn) const { return books_.find(isbn); }
     void forEachBook(const std::function<void(const Book&)>& fn) const { books_.inorder(fn); }
-    void printBooksByIsbn(std::ostream& os) const;       // AVL in-order
-    void printBooksByTitle(std::ostream& os) const;      // BST in-order
+    void printBooksByIsbn(std::ostream& os) const;       
+    void printBooksByTitle(std::ostream& os) const;    
     void printBook(const Book& b, std::ostream& os) const;
-    std::vector<std::string> searchPrefix(const std::string& prefix, size_t maxResults) const;  // Trie
+    std::vector<std::string> searchPrefix(const std::string& prefix, size_t maxResults) const; 
     Result importBooks(const std::string& path);
     Result exportBooks(const std::string& path) const;
     Result exportBooksCsv(const std::string& path) const;
@@ -69,11 +64,9 @@ public:
     const DynamicArray<Transaction>& history() const { return history_; }
     size_t loanCount() const { return loans_.size(); }
 
-    // ---- Gợi ý ----
     void suggestSameGenre(const std::string& isbn, size_t maxResults, bool useBfs, std::ostream& os) const;
-    void suggestRelated(const std::string& isbn, size_t maxResults, std::ostream& os) const;  // theo lịch sử mượn
+    void suggestRelated(const std::string& isbn, size_t maxResults, std::ostream& os) const; 
 
-    // ---- Dữ liệu mẫu (>= 50 sách, >= 20 độc giả, >= 30 phiếu mượn) ----
     Result seedSampleData();
 
 private:
