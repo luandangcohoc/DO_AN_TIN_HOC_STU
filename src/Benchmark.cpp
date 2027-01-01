@@ -16,7 +16,7 @@ double msSince(Clock::time_point t0) {
     return std::chrono::duration<double, std::milli>(Clock::now() - t0).count();
 }
 
-std::string key(int i) {                       // "k000123": thứ tự từ điển tăng dần theo i
+std::string key(int i) {                  
     std::string s = std::to_string(i);
     return "k" + std::string(6 - s.size(), '0') + s;
 }
@@ -25,13 +25,13 @@ void row(std::ostream& os, const std::string& name, double a, double b) {
     os << "  " << std::left << std::setw(26) << name << std::right << std::setw(12) << std::fixed
        << std::setprecision(3) << a << std::setw(14) << b << "\n";
 }
-}  // namespace
+} 
 
 void Benchmark::run(std::ostream& os, int n) {
-    volatile size_t sink = 0;                  // chống trình biên dịch tối ưu bỏ đoạn đo
+    volatile size_t sink = 0;                  
     os << "BENCHMARK voi n = " << n << " (don vi: ms)\n";
 
-    // 1) AVL vs BST: chèn n khóa TĂNG DẦN (trường hợp xấu nhất của BST -> thoái hóa thành danh sách)
+ 
     {
         AVLTree avl;
         BSTTitle bst;
@@ -54,7 +54,7 @@ void Benchmark::run(std::ostream& os, int n) {
         os << "  Chieu cao cay: AVL = " << avl.height() << ", BST = " << bst.height() << "\n";
     }
 
-    // 2) Hash Table vs tìm tuần tự theo CMND
+
     {
         HashTable ht;
         std::vector<Reader> arr;
@@ -74,7 +74,7 @@ void Benchmark::run(std::ostream& os, int n) {
         os << "  Hash: " << ht.bucketCount() << " bucket, chuoi dai nhat = " << ht.maxChainLength() << "\n";
     }
 
-    // 3) Trie vs duyệt tuyến tính tìm theo tiền tố
+  
     {
         Trie trie;
         std::vector<std::string> titles;
