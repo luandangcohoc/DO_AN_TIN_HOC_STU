@@ -18,11 +18,11 @@ public:
     AVLTree(const AVLTree&) = delete;
     AVLTree& operator=(const AVLTree&) = delete;
 
-    bool insert(const Book& b);                          // false nếu ISBN đã tồn tại
-    bool remove(const std::string& isbn);                // false nếu không có
+    bool insert(const Book& b);                        
+    bool remove(const std::string& isbn);                
     Book* find(const std::string& isbn);
     const Book* find(const std::string& isbn) const;
-    void inorder(const std::function<void(const Book&)>& visit) const;  // duyệt tăng dần theo ISBN
+    void inorder(const std::function<void(const Book&)>& visit) const;  
     void clear();
     size_t size() const { return size_; }
     int height() const { return root_ ? root_->height : 0; }
