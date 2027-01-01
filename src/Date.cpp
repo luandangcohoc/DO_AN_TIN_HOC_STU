@@ -4,7 +4,6 @@
 #include <sstream>
 
 namespace {
-// Thuật toán chuyển (năm, tháng, ngày) <-> số ngày (Howard Hinnant), không cần thư viện ngoài.
 long daysFromCivil(int y, int m, int d) {
     y -= m <= 2;
     const long era = (y >= 0 ? y : y - 399) / 400;
@@ -43,7 +42,7 @@ std::tm localTime(std::time_t t) {
 #endif
     return tmv;
 }
-}  // namespace
+}  
 
 Date Date::today() {
     std::tm t = localTime(std::time(nullptr));
