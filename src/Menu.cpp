@@ -17,17 +17,17 @@ void Menu::run() {
         clearScreen();
         title("QUAN LY THU VIEN  |  " + std::to_string(lib_.bookCount()) + " sach, " +
               std::to_string(lib_.readerCount()) + " doc gia, " + std::to_string(lib_.loanCount()) + " phieu muon");
-        std::cout << "  1. Quan ly sach\n  2. Quan ly doc gia\n  3. Muon - Tra sach\n  4. Thong ke - Bao cao\n"
+        std::cout << "  1. Quan ly sach\n  2. Quan ly doc gia\n  3. Muon - Tra sach\n  4. Thong ke - Bao cao\n 5. Goi y & Tim kiem nang cao\n  6. Du lieu(sao luu, import / export, mau, benchmark)\n"
                      "  0. Thoat\n";
-        /*5. Goi y & Tim kiem nang cao\n  6. Du lieu(sao luu, import / export, mau, benchmark)\n*/
+     
         line();
         switch (readInt("Chon: ", 0, 4)) {
             case 1: bookMenu(); break;
             case 2: readerMenu(); break;
             case 3: loanMenu(); break;
             case 4: statsMenu(); break;
-            /*case 5: suggestMenu(); break;
-            case 6: dataMenu(); break;*/
+            case 5: suggestMenu(); break;
+            case 6: dataMenu(); break;
             case 0:
                 lib_.save();
                 ok("Da luu du lieu. Tam biet!");
@@ -36,7 +36,6 @@ void Menu::run() {
     }
 }
 
-// ===================== SÁCH =====================
 Book Menu::inputBook(const std::string& isbn) {
     Book b;
     b.isbn = isbn;
@@ -98,7 +97,7 @@ void Menu::bookMenu() {
     }
 }
 
-// ===================== ĐỘC GIẢ =====================
+
 Reader Menu::inputReader(const std::string& cmnd) {
     Reader r;
     r.cmnd = cmnd;
@@ -142,7 +141,7 @@ void Menu::readerMenu() {
     }
 }
 
-// ===================== MƯỢN - TRẢ =====================
+
 void Menu::loanMenu() {
     for (;;) {
         clearScreen();
@@ -174,7 +173,7 @@ void Menu::loanMenu() {
     }
 }
 
-// ===================== THỐNG KÊ =====================
+
 void Menu::statsMenu() {
     for (;;) {
         clearScreen();
@@ -204,7 +203,7 @@ void Menu::statsMenu() {
     }
 }
 
-// ===================== GỢI Ý =====================
+
 void Menu::suggestMenu() {
     for (;;) {
         clearScreen();
@@ -232,7 +231,7 @@ void Menu::suggestMenu() {
     }
 }
 
-// ===================== DỮ LIỆU =====================
+
 void Menu::dataMenu() {
     for (;;) {
         clearScreen();
