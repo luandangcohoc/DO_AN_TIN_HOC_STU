@@ -1,4 +1,4 @@
-﻿// main.cpp - Điểm vào chương trình: nạp dữ liệu từ file -> chạy menu -> lưu khi thoát.
+﻿
 #include <iostream>
 #include "Library.h"
 #include "Menu.h"
@@ -12,17 +12,17 @@
 #endif
 
 #ifndef DATA_DIR
-#define DATA_DIR "data"          // thư mục dữ liệu (tương đối so với thư mục làm việc)
+#define DATA_DIR "data"         
 #endif
 
 int main(int argc, char* argv[]) {
 #ifdef _WIN32
-    SetConsoleOutputCP(CP_UTF8);  // hiển thị tiếng Việt có dấu nếu cần
+    SetConsoleOutputCP(CP_UTF8);
 #endif
     std::string dir = argc > 1 ? argv[1] : DATA_DIR;
     Library lib(dir);
 
-    std::string warnings = lib.load();        // tự động đọc dữ liệu khi khởi động
+    std::string warnings = lib.load();    
     if (!warnings.empty()) {
         Utils::error("Canh bao khi doc du lieu:\n" + warnings);
         Utils::pause();
