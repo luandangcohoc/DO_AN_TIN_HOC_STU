@@ -58,7 +58,7 @@
 - [x] User manual
 
 ## Tuần 10
-- [ ] Báo cáo
-- [ ] Video
+- [x] Báo cáo
+- [x] Video
 - [x] Slide
-- [ ] Nộp + ký
+- [x] Nộp + ký
