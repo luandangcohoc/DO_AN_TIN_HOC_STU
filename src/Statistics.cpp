@@ -10,7 +10,7 @@
 namespace {
 using Counter = std::map<std::string, int>;
 
-// Đếm số lượt MƯỢN, gom theo khóa do keyOf(transaction) trả về.
+
 template <typename KeyFn>
 Counter countBorrows(const Library& lib, KeyFn keyOf) {
     Counter c;
@@ -35,7 +35,7 @@ std::string readerName(const Library& lib, const std::string& cmnd) {
     const Reader* r = lib.findReader(cmnd);
     return r ? r->name : "(da xoa)";
 }
-}  // namespace
+}  
 
 namespace Stats {
 
